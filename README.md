@@ -40,6 +40,26 @@
 
 **花园运营层**：[状态登记](https://github.com/yimeng2026/garden-registry) · [证据链（已归档→registry）](https://github.com/yimeng2026/garden-registry) · [自我审计（已归档→registry）](https://github.com/yimeng2026/garden-registry) · [总索引](https://github.com/yimeng2026/garden-index)
 
+## 目录说明
+
+| 目录 | 用途 |
+|---|---|
+| `docs/` | 四类领域模板说明、Zenodo 发布 runbook |
+
+## 复现命令
+
+```bash
+# 模板覆盖率自检（与 CI 一致）
+python3 - <<'PY'
+text = open("docs/领域模板说明.md", encoding="utf-8").read()
+for n in (1, 2, 3, 4):
+    assert ("## 领域 %d" % n) in text, "missing 领域 %d" % n
+print("template coverage OK (4 domains)")
+PY
+```
+
+未在本机验证：无。
+
 ## 🔗 关联项目
 
 | 项目 | 关系 |
