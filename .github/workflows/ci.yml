@@ -1,8 +1,23 @@
 name: ci
-on: [push]
+on: [push, pull_request]
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo OK
+      - name: structure
+        run: |
+          test -f README.md
+          test -f docs/领域模板说明.md
+          test -f docs/zenodo-publish-runbook.md
+          test -f NOTICE.md
+          test -f LICENSE
+          echo structure OK
+      - name: template coverage
+        run: |
+          python3 - <<'PY'
+          text = open("docs/领域模板说明.md", encoding="utf-8").read()
+          for n in (1, 2, 3, 4):
+              assert ("## 领域 %d" % n) in text, "missing 领域 %d" % n
+          print("template coverage OK (4 domains)")
+          PY
